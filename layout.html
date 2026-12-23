@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecondLook · Agent trace lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#132e32;font:16px/1.45 system-ui,sans-serif}main{width:min(960px,92%);margin:24px auto 55px}
+header,h2,.hero,.metrics,.entry{display:flex;align-items:center;justify-content:space-between;gap:14px}header{font-size:20px;font-weight:800;border-bottom:1px solid #a4b2ab;padding-bottom:14px}header span{color:#087269}button{font:inherit;font-weight:650;padding:10px 17px;cursor:pointer;color:white;background:#075b54;border:0;border-radius:8px;font-size:14px}button:disabled{opacity:.6;cursor:default}
+.hero{margin:28px 0}h1{font-size:clamp(34px,5.6vw,58px);line-height:1.04;letter-spacing:-.055em;margin:6px 0 10px;max-width:550px}p{margin:7px 0}small,footer,.metrics span,summary{font-size:13px;color:#496260;font-weight:550}.lift{min-width:190px;color:#076157;text-align:right}.lift strong{display:block;font-size:52px;line-height:1;letter-spacing:-.05em}
+#charts{display:grid;gap:14px;grid-template-columns:1fr 1fr}article,section{background:white;border:1px solid #d3dbd4;border-radius:14px;padding:20px;min-width:0}section{margin-top:14px}
+h2{margin:0;font-size:21px;letter-spacing:-.03em}.metrics{font-size:24px;font-weight:750;letter-spacing:-.02em}.metrics span{display:block;letter-spacing:0}footer{margin-top:14px;border-top:1px solid #dbe1de;padding-top:12px}
+.bars{display:grid;grid-template-columns:repeat(36,1fr);gap:2px;margin:18px 0;background:#f0f2ed;border-radius:3px}i{display:inline-block;height:40px;border-radius:2px}.model{background:#117d74}.tool{background:#e68b3c}.reuse{background:#aaa6c7}.legend{margin:9px 0;font-size:13px}.legend i{height:10px;width:10px;margin:0 4px 0 8px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:6px;border-bottom:1px solid #e4ebe7}th{color:#476360}b{color:#09695e}summary{cursor:pointer;margin:12px 0}code,pre{overflow-wrap:anywhere;font-size:12px;white-space:pre-wrap}#private{background:#e1f1e9;border-color:#9ac3b4;font-size:14px}input{min-width:0;flex:1;padding:11px;border:1px solid #839e97;border-radius:6px;font:inherit}.entry{margin-top:10px}#status{font-weight:700}
+@media(max-width:670px){#charts{grid-template-columns:1fr}.hero,.entry{display:block}.lift{text-align:left;margin-top:15px}input{width:100%;margin-bottom:9px}td,th{font-size:12px;padding:4px}section,article{padding:14px}header{font-size:17px}}
+</style>
+<main>
+<header><div><span>◉</span> SecondLook</div><button id="run">Run offline ↻</button></header>
+<section hidden id="private" lang="es"><h2>Enviar dos pruebas a Sentry</h2>
+<p>Pega el DSN público del proyecto. Se enviarán las métricas y los ejemplos ficticios de esta demo a tu proyecto. El navegador contactará con Sentry desde tu conexión. El panel no guarda el DSN.</p>
+<div class="entry"><input id="dsn" type="password" autocomplete="off" aria-label="DSN público" placeholder="https://…@o….ingest.us.sentry.io/…"><button id="send">Enviar a Sentry</button></div><p role="status" id="status"></p></section>
+<div class="hero"><div><small>AGENT TRACE LAB &nbsp; / &nbsp; 01</small><h1>Eight links.<br>Five distinct jobs.</h1><p id="summary"></p></div><div class="lift"><strong id="drop"></strong>fewer model tokens</div></div>
+<div class="legend"><i class="model"></i> Model <i class="tool"></i> Tool <i class="reuse"></i> Reused decision · One block per operation, in order</div>
+<div id="charts"></div>
+<section><h2>Did any decision change?</h2><p>Five synthetic offers. Only funded, compatible listings reach human review.</p>
+<table><thead><tr><th>Offer</th><th>Links</th><th>Before</th><th>After</th></tr></thead><tbody id="cases"></tbody></table>
+<details><summary>How it works</summary><p>A small neural policy trained on synthetic examples reads structured tokens and predicts one action per call. It can inspect terms, check a payment method, skip, hold or queue a listing for review. The second run removes known tracking parameters and fragments before caching a decision. Unknown parameters stay intact.</p>
+<p>Both runs use the same local model and in-memory tools. No external inference fees. Counts refer to this model’s vocabulary, not a commercial LLM tokenizer. Timings vary with the device, tracing overhead and warm-up. The chart measures operations, not duration.</p></details>
+<details><summary>Inspect the local event log</summary><pre id="log"></pre></details></section>
+<footer>SecondLook · Reproducible lab with synthetic records · Nothing is submitted to a job board.</footer>
+</main><script>/*BUNDLE*/</script></html>
